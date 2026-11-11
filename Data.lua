@@ -1,4 +1,5 @@
-local _, _A = ...
+local _, ADDON_DATA = ...
+
 
 local factionGroup = UnitFactionGroup("player")
 
@@ -10,12 +11,12 @@ elseif factionGroup == "Alliance" then
     motherID = 467553
 end
 
-_A.TeleportType = {
+ADDON_DATA.TeleportType = {
     Toy   = 1,
     Spell = 2,
     Item  = 3,
 }
-local Type = _A.TeleportType
+local Type = ADDON_DATA.TeleportType
 
 local TeleportsCommon = {
 -- ZONE TELEPORTS (Toys)
@@ -47,9 +48,9 @@ local TeleportsCommon = {
 }
 
 -- Populated at PLAYER_ENTERING_WORLD based on character
-_A.TeleportsCommon = {}
+ADDON_DATA.TeleportsCommon = {}
 
-_A.TeleportsDungeonSeason = {
+ADDON_DATA.TeleportsDungeonSeason = {
     1286809,
     1286807,
     1286801,
@@ -60,7 +61,7 @@ _A.TeleportsDungeonSeason = {
     1286831,
 }
 
-_A.TeleportsDungeonMidnight = {
+ADDON_DATA.TeleportsDungeonMidnight = {
     [1254572] = { type = Type.Spell }, -- Path of the Sun King (Magisters' Terrace)
     [1254559] = { type = Type.Spell }, -- Path of the Cavern (Maisara Caverns)
     [1254563] = { type = Type.Spell }, -- Path of the Ethereal (Nexus-Point Xenas)
@@ -71,7 +72,7 @@ _A.TeleportsDungeonMidnight = {
     [1286804] = { type = Type.Spell }, -- Path of the Brutal Combatant (Voidscar Arena)
     [1286812] = { type = Type.Spell }, -- Path of Venomous Evolution (Altar of Fangs)
 }
-_A.TeleportsDungeonTheWarWithin = {
+ADDON_DATA.TeleportsDungeonTheWarWithin = {
     [445417] = { type = Type.Spell }, -- Path of the Ruined City (Ara-Kara, City of Echoes)
     [445440] = { type = Type.Spell }, -- Path of the Flaming Brewery (Cinderbrew Meadery)
     [445416] = { type = Type.Spell }, -- Path of Nerubian Ascension (City of Threads)
@@ -83,7 +84,7 @@ _A.TeleportsDungeonTheWarWithin = {
     [445443] = { type = Type.Spell }, -- Path of the Fallen Stormriders (The Rookery)
     [445269] = { type = Type.Spell }, -- Path of the Corrupted Foundry (The Stonevault)
 }
-_A.TeleportsDungeonDragonflight = {
+ADDON_DATA.TeleportsDungeonDragonflight = {
     [393273] = { type = Type.Spell }, -- Path of the Draconic Diploma (Algeth'ar Academy)
     [393279] = { type = Type.Spell }, -- Path of Arcane Secrets (The Azure Vault)
     [393267] = { type = Type.Spell }, -- Path of the Rotting Woods (Brackenhide Hollow)
@@ -94,7 +95,7 @@ _A.TeleportsDungeonDragonflight = {
     [393256] = { type = Type.Spell }, -- Path of the Clutch Defender (Ruby Life Pools)
     [393222] = { type = Type.Spell }, -- Path of the Watcher's Legacy (Uldaman: Legacy of Tyr)
 }
-_A.TeleportsDungeonShadowlands = {
+ADDON_DATA.TeleportsDungeonShadowlands = {
     [354468] = { type = Type.Spell }, -- Path of the Scheming Loa (De Other Side)
     [354465] = { type = Type.Spell }, -- Path of the Sinful Soul (Halls of Atonement)
     [354464] = { type = Type.Spell }, -- Path of the Misty Forest (Mists of Tirna Scithe)
@@ -105,7 +106,7 @@ _A.TeleportsDungeonShadowlands = {
     [367416] = { type = Type.Spell }, -- Path of the Streetwise Merchant (Tazavesh, the Veiled Market)
     [354467] = { type = Type.Spell }, -- Path of the Undefeated (Theater of Pain)
 }
-_A.TeleportsDungeonBattleForAzeroth = {
+ADDON_DATA.TeleportsDungeonBattleForAzeroth = {
     [424187] = { type = Type.Spell }, -- Path of the Golden Tomb (Atal'Dazar)
     [410071] = { type = Type.Spell }, -- Path of the Freebooter (Freehold)
     [373274] = { type = Type.Spell }, -- Path of the Scrappy Prince (Operation: Mechagon)
@@ -116,7 +117,7 @@ _A.TeleportsDungeonBattleForAzeroth = {
     [1286828] = { type = Type.Spell }, -- Path of the Sacred Temple (Temple of Sethraliss)
     [1286831] = { type = Type.Spell }, -- Path of the Slumbering Conqueror (Kings' Rest)
 }
-_A.TeleportsDungeonLegion = {
+ADDON_DATA.TeleportsDungeonLegion = {
     [424153] = { type = Type.Spell }, -- Path of Ancient Horrors (Black Rook Hold)
     [393766] = { type = Type.Spell }, -- Path of the Grand Magistrix (Court of Stars)
     [424163] = { type = Type.Spell }, -- Path of the Nightmare Lord (Darkheart Thicket)
@@ -125,7 +126,7 @@ _A.TeleportsDungeonLegion = {
     [410078] = { type = Type.Spell }, -- Path of the Earth-Warder (Neltharion's Lair)
     [1254551] = { type = Type.Spell }, -- Path of Dark Dereliction Seat of the Triumvirate)
 }
-_A.TeleportsDungeonWarlordsOfDraenor = {
+ADDON_DATA.TeleportsDungeonWarlordsOfDraenor = {
     [159897] = { type = Type.Spell }, -- Path of the Vigilant (Auchindoun)
     [159895] = { type = Type.Spell }, -- Path of the Bloodmaul (Bloodmaul Slag Mines)
     [159901] = { type = Type.Spell }, -- Path of the Verdant (The Everbloom)
@@ -135,7 +136,7 @@ _A.TeleportsDungeonWarlordsOfDraenor = {
     [159898] = { type = Type.Spell }, -- Path of the Skies (Skyreach)
     [159902] = { type = Type.Spell }, -- Path of the Burning Mountain (Upper Blackrock Spire)
 }
-_A.TeleportsDungeonMistsOfPandaria = {
+ADDON_DATA.TeleportsDungeonMistsOfPandaria = {
     [131225] = { type = Type.Spell }, -- Path of the Setting Sun (Gate of the Setting Sun)
     [131222] = { type = Type.Spell }, -- Path of the Mogu King (Mogu'shan Palace)
     [131232] = { type = Type.Spell }, -- Path of the Necromancer (Scholomance)
@@ -146,36 +147,36 @@ _A.TeleportsDungeonMistsOfPandaria = {
     [131205] = { type = Type.Spell }, -- Path of the Stout Brew (Stormstout Brewery)
     [131204] = { type = Type.Spell }, -- Path of the Jade Serpent (the Temple of the Jade Serpent)
 }
-_A.TeleportsDungeonCataclysm = {
+ADDON_DATA.TeleportsDungeonCataclysm = {
     [445424] = { type = Type.Spell }, -- Path of the Twilight Fortress (Grim Batol)
     [424142] = { type = Type.Spell }, -- Path of the Tidehunter (Throne of the Tides)
     [410080] = { type = Type.Spell }, -- Path of Wind's Domain (The Vortex Pinnacle)
 }
-_A.TeleportsDungeonWrathOfTheLichKing = {
+ADDON_DATA.TeleportsDungeonWrathOfTheLichKing = {
     [1254555] = { type = Type.Spell }, -- Path of Unyielding Blight Pit of Saron)
 }
 
-_A.TeleportsDungeon = {
-    { expansion = "Midnight", dungeons = _A.TeleportsDungeonMidnight },
-    { expansion = "The War Within", dungeons = _A.TeleportsDungeonTheWarWithin },
-    { expansion = "Dragonflight", dungeons = _A.TeleportsDungeonDragonflight },
-    { expansion = "Shadowlands", dungeons = _A.TeleportsDungeonShadowlands },
-    { expansion = "Battle for Azeroth", dungeons = _A.TeleportsDungeonBattleForAzeroth },
-    { expansion = "Legion", dungeons = _A.TeleportsDungeonLegion },
-    { expansion = "Warlords of Draenor", dungeons = _A.TeleportsDungeonWarlordsOfDraenor },
-    { expansion = "Pandaria", dungeons = _A.TeleportsDungeonMistsOfPandaria },
-    { expansion = "Cataclysm", dungeons = _A.TeleportsDungeonCataclysm },
-    { expansion = "Wrath of the Lich King", dungeons = _A.TeleportsDungeonWrathOfTheLichKing },
+ADDON_DATA.TeleportsDungeon = {
+    { expansion = "Midnight", dungeons = ADDON_DATA.TeleportsDungeonMidnight },
+    { expansion = "The War Within", dungeons = ADDON_DATA.TeleportsDungeonTheWarWithin },
+    { expansion = "Dragonflight", dungeons = ADDON_DATA.TeleportsDungeonDragonflight },
+    { expansion = "Shadowlands", dungeons = ADDON_DATA.TeleportsDungeonShadowlands },
+    { expansion = "Battle for Azeroth", dungeons = ADDON_DATA.TeleportsDungeonBattleForAzeroth },
+    { expansion = "Legion", dungeons = ADDON_DATA.TeleportsDungeonLegion },
+    { expansion = "Warlords of Draenor", dungeons = ADDON_DATA.TeleportsDungeonWarlordsOfDraenor },
+    { expansion = "Pandaria", dungeons = ADDON_DATA.TeleportsDungeonMistsOfPandaria },
+    { expansion = "Cataclysm", dungeons = ADDON_DATA.TeleportsDungeonCataclysm },
+    { expansion = "Wrath of the Lich King", dungeons = ADDON_DATA.TeleportsDungeonWrathOfTheLichKing },
 }
 
-_A.TeleportDungeonLookup = {}
-for _, teleports in ipairs(_A.TeleportsDungeon) do
+ADDON_DATA.TeleportDungeonLookup = {}
+for _, teleports in ipairs(ADDON_DATA.TeleportsDungeon) do
     for id, data in pairs(teleports.dungeons) do
-        _A.TeleportDungeonLookup[id] = data
+        ADDON_DATA.TeleportDungeonLookup[id] = data
     end
 end
 
-_A.TeleportsRaid = {
+ADDON_DATA.TeleportsRaid = {
 ---- The War Within (11.0)
     [1226482] = { type = Type.Spell }, -- Path of the Full House (the Liberation of Undermine)
     [1239155] = { type = Type.Spell }, -- Path of the All-Devouring (Manaforge Omega)
@@ -197,7 +198,7 @@ local function ProcessSpell(spellID, data)
         data.spellDescription = spell:GetSpellDescription()
         data.spellIcon = spell:GetSpellTexture()
 
-        table.insert(_A.TeleportsCommon, data)
+        table.insert(ADDON_DATA.TeleportsCommon, data)
     end)
 end
 
@@ -243,7 +244,7 @@ local function LoadData()
     end
 
     -- load dungeon spells
-    for _, data in pairs(_A.TeleportsDungeon) do
+    for _, data in pairs(ADDON_DATA.TeleportsDungeon) do
         for id, _ in pairs(data.dungeons) do
             C_Spell.RequestLoadSpellData(id)
         end

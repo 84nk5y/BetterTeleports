@@ -1,6 +1,7 @@
-local _, _A = ...
+local _, ADDON_DATA = ...
 
 local TAB_DISPLAY_MODE = 5
+
 
 TeleportTabMixin = {}
 
@@ -181,9 +182,9 @@ function TeleportPanelMixin:CreateRows(rows)
         row.layoutIndex = self.rowLayoutIndex
 
         for j, teleport in ipairs(rowTeleports) do
-            if teleport.type == _A.TeleportType.Spell or teleport.type == _A.TeleportType.Class then
+            if teleport.type == ADDON_DATA.TeleportType.Spell or teleport.type == ADDON_DATA.TeleportType.Class then
                 self:CreateSpellEntry(teleport, row, j)
-            elseif teleport.type == _A.TeleportType.Toy then
+            elseif teleport.type == ADDON_DATA.TeleportType.Toy then
                 self:CreateToyEntry(teleport, row, j)
             end
         end
@@ -209,7 +210,7 @@ end
 function TeleportPanelMixin:CreateCommonRows()
     local rows = {}
     local currentRow = {}
-    for _, data in ipairs(_A.TeleportsCommon) do
+    for _, data in ipairs(ADDON_DATA.TeleportsCommon) do
         table.insert(currentRow, {
             id = data.id,
             type = data.type,
@@ -232,8 +233,8 @@ end
 function TeleportPanelMixin:CreateDungeonSeasonRows()
     local rows = {}
     local currentRow = {}
-    for _, id in ipairs(_A.TeleportsDungeonSeason) do
-        local data = _A.TeleportDungeonLookup[id]
+    for _, id in ipairs(ADDON_DATA.TeleportsDungeonSeason) do
+        local data = ADDON_DATA.TeleportDungeonLookup[id]
         if data then
             table.insert(currentRow, {
                 id = id,
@@ -255,7 +256,7 @@ function TeleportPanelMixin:CreateDungeonSeasonRows()
 end
 
 function TeleportPanelMixin:CreateDungeonRows()
-    for _, teleports in ipairs(_A.TeleportsDungeon) do
+    for _, teleports in ipairs(ADDON_DATA.TeleportsDungeon) do
         self:CreateSeparator(teleports.expansion)
 
         local rows = {}
@@ -290,7 +291,7 @@ function TeleportPanelMixin:CreateRaidRows()
     local rows = {}
     local currentRow = {}
     local raidList = {}
-    for id, data in pairs(_A.TeleportsRaid) do
+    for id, data in pairs(ADDON_DATA.TeleportsRaid) do
         if C_SpellBook.IsSpellKnown(id, Enum.SpellBookSpellBank.Player) then
             table.insert(raidList, {id = id, type = data.type})
         end
@@ -421,7 +422,7 @@ function TeleportPanelMixin:SetupButtonHandlers(entry)
 end
 
 function TeleportPanelMixin:IsSharedCooldown(spellID)
-    return _A.TeleportDungeonLookup[spellID] ~= nil
+    return ADDON_DATA.TeleportDungeonLookup[spellID] ~= nil
 end
 
 function TeleportPanelMixin:SetEntryCooldown(entry, cooldownInfo)
