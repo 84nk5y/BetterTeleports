@@ -14,6 +14,7 @@
             <KeyValue key="activeAtlas" value="Raid" type="string"/>
             <KeyValue key="inactiveAtlas" value="Raid" type="string"/>
             <KeyValue key="tooltipText" value="Teleports" type="string"/>
+            <KeyValue key="smartNavigationIgnored" value="true" type="boolean"/>
         </KeyValues>
         <Anchors>
             <Anchor point="TOP" relativeKey="$parent.MapLegendTab" relativePoint="BOTTOM" x="0" y="-3"/>

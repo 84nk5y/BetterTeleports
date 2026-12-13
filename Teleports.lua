@@ -26,11 +26,21 @@ function TeleportTabMixin:OnLoad()
     end)
 end
 
+local function OpenTeleportsPanel()
+    QuestMapFrame.TeleportPanel:TriggerRendering()
+    QuestMapFrame:SetDisplayMode(TAB_DISPLAY_MODE)
+end
+
+CollectionsMicroButton:HookScript("OnClick", function(self)
+    if IsShiftKeyDown() then
+        OpenTeleportsPanel()
+    end
+end)
+
 function TeleportTabMixin:OnClick()
     if IsShiftKeyDown() then self.initialized = false end
 
-    QuestMapFrame.TeleportPanel:TriggerRendering()
-    QuestMapFrame:SetDisplayMode(TAB_DISPLAY_MODE)
+    OpenTeleportsPanel()
 end
 
 
