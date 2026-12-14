@@ -31,8 +31,8 @@ local function OpenTeleportsPanel()
     QuestMapFrame:SetDisplayMode(TAB_DISPLAY_MODE)
 end
 
-CollectionsMicroButton:HookScript("OnClick", function(self)
-    if IsShiftKeyDown() then
+QuestLogMicroButton:HookScript("OnClick", function(self)
+    if IsControlKeyDown() then
         OpenTeleportsPanel()
     end
 end)
